@@ -73,3 +73,7 @@ export default defineConfig([
 ])
 
 ```
+
+## Sleek demo UI
+
+Run `npm run dev`, then open `/psychologist/mobile` for the four-screen mock application, with mobile and desktop layouts. See [implementation and verification notes](docs/sleek-frontend.md). Existing `/psychologist/dashboard` remains available.

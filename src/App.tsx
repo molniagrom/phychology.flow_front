@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent, type PointerEvent, type ReactNode } from 'react'
 import { translations, type Copy, type Language } from './copy'
 import { Dashboard } from './Dashboard'
+
 import { Icon, type IconName } from './Icon'
 import './App.css'
 
@@ -326,7 +327,7 @@ function SiteDialog({ panel, site, onClose }: { panel: Panel; site: Site; onClos
 export default function App() {
   const [panel, setPanel] = useState<Panel | null>(null)
   const pathname = window.location.pathname.replace(/\/+$/, '')
-  const page = pathname === dashboardPath ? 'dashboard' : pathname === '/login' ? 'login' : pathname === '/register' ? 'register' : 'landing'
+  const page = pathname === '/psychologist/mobile' ? 'mobile' : pathname === dashboardPath ? 'dashboard' : pathname === '/login' ? 'login' : pathname === '/register' ? 'register' : 'landing'
   const locale = new URLSearchParams(window.location.search).get('lang')
   const language = locale === 'en' ? locale : 'ru'
   const copy = translations[language]
@@ -342,11 +343,13 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.lang = language
-    const title = { login: copy.loginTitle, register: copy.registerTitle, dashboard: copy.dashboardTitle, landing: copy.badge }[page]
+    const title = { login: copy.loginTitle, register: copy.registerTitle, dashboard: copy.dashboardTitle, mobile: copy.dashboardTitle, landing: copy.badge }[page]
     document.title = `Phychology Flow — ${title}`
   }, [copy, language, page])
 
-  if (page === 'dashboard') {
+
+
+  if (page === 'dashboard' || page === 'mobile') {
     return <Dashboard language={language} brand={<Brand href={site.link('/')} />} mark={mark} dashboardLink={site.link(dashboardPath)} loginLink={site.link('/login')} />
   }
 
@@ -357,3 +360,6 @@ export default function App() {
     </>
   )
 }
+
+
+
