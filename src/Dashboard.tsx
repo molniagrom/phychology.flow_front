@@ -30,8 +30,7 @@ type DashboardProps = {
 
 export function Dashboard({ language, brand, mark, dashboardLink, loginLink }: DashboardProps) {
   const copy = dashboardCopy[language]
-  const { close, menu, navigation } = translations[language]
-  const [menuOpen, setMenuOpen] = useState(false)
+  const { close, navigation } = translations[language]
   const [query, setQuery] = useState('')
   const therapy = useTherapy()
   const { data, loading, error, busy, mutate, service, reload } = therapy
@@ -40,7 +39,7 @@ export function Dashboard({ language, brand, mark, dashboardLink, loginLink }: D
   const [saved, setSaved] = useState('')
   const more = mobileCopy[language]
   useEffect(() => {
-    const sync = () => { setTab(readDashboardTab()); setQuery(''); setMenuOpen(false); setSaved(''); window.scrollTo(0, 0) }
+    const sync = () => { setTab(readDashboardTab()); setQuery(''); setSaved(''); window.scrollTo(0, 0) }
     window.addEventListener('hashchange', sync)
     return () => window.removeEventListener('hashchange', sync)
   }, [])
@@ -61,18 +60,17 @@ export function Dashboard({ language, brand, mark, dashboardLink, loginLink }: D
 
   function showNotice(title: string) {
     setNotice(title)
-    setMenuOpen(false)
     dialog.current?.showModal()
   }
 
   const soon = language === 'ru' ? 'Скоро' : 'Soon'
-  const navigate = (next: string) => { window.location.hash = next; setMenuOpen(false) }
+  const navigate = (next: string) => { window.location.hash = next }
   const listProps = data ? { data, language, query, edit: setEditor } : null
   const taskProps = listProps ? { ...listProps, busy, toggle: (task: Task) => { void mutate(() => service.toggleTask(task.id)) } } : null
 
   return (
     <div className="dashboard">
-      <aside className={menuOpen ? 'dashboard-sidebar is-open' : 'dashboard-sidebar'} id="dashboard-sidebar">
+      <aside className="dashboard-sidebar" id="dashboard-sidebar">
         {brand}
         <nav aria-label={navigation}>
           {dashboardTabs.map((item, index) => <a className="dashboard-nav-item" key={item} href={dashboardLink + '#' + item} aria-current={tab === item ? 'page' : undefined}><Icon name={navIcons[[0, 1, 2, 4][index]]} />{[copy.home, copy.clients, copy.assignments, copy.analytics][index]}</a>)}
@@ -87,7 +85,6 @@ export function Dashboard({ language, brand, mark, dashboardLink, loginLink }: D
       </aside>
 
       <header className="dashboard-topbar">
-        <button className="icon-button dashboard-menu" type="button" aria-label={menu} aria-expanded={menuOpen} aria-controls="dashboard-sidebar" onClick={() => setMenuOpen(!menuOpen)}><Icon name={menuOpen ? 'close' : 'menu'} /></button>
         <div className="dashboard-search" role="search">
           <Icon name="search" />
           <input ref={search} type="search" aria-label={copy.search} placeholder={copy.search} value={query} onChange={event => setQuery(event.currentTarget.value)} />
@@ -177,3 +174,5 @@ export function Dashboard({ language, brand, mark, dashboardLink, loginLink }: D
     </div>
   )
 }
+
+
