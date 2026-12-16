@@ -76,4 +76,12 @@ export default defineConfig([
 
 ## Sleek demo UI
 
-Run `npm run dev`, then open `/psychologist/mobile` for the four-screen mock application, with mobile and desktop layouts. See [implementation and verification notes](docs/sleek-frontend.md). Existing `/psychologist/dashboard` remains available.
+The four-screen mock application is documented in [implementation and verification notes](docs/sleek-frontend.md). Its data API has not been implemented; the psychologist URLs show the authenticated dashboard with clearly labelled demo data.
+
+## Auth API integration
+
+Use Node.js 24 for the frontend test script. Copy `.env.example` to `.env` if the API base path or local proxy target differs from the defaults. Start the backend and frontend separately. The browser calls the relative `/api/v1` path through the Vite proxy and sends the HttpOnly session cookie automatically. `/login` and `/register` use the backend auth API; the psychologist dashboard retains demo clients and assignments until their data API exists. Run `npm test`, `npm run lint`, and `npm run build` to verify. See [auth checks](docs/auth-checks.md).
+
+## Frontend structure
+
+Application setup, pages, widgets, features, entities, and shared code are separated by responsibility. Cross-module imports use public `index.ts` files. See [frontend architecture](docs/frontend-architecture.md).
