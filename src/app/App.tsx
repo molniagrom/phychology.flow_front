@@ -1,32 +1,17 @@
 import { useEffect, useState } from 'react'
-import { createPath, parsePath, useLocation, useSearchParams } from 'react-router'
-import { translations } from '@/shared/i18n'
+import { useLocation } from 'react-router'
 import { SiteDialog } from '@/widgets/site-shell'
 import { type Panel, type Site } from '@/shared/config'
 import { AppRoutes } from './routes'
+import { useSiteLocale } from './useSiteLocale'
 import './styles/App.css'
 
 export default function App() {
   const [panel, setPanel] = useState<Panel | null>(null)
-  const [searchParams] = useSearchParams()
-  const location = useLocation()
-  const locale = searchParams.get('lang')
-  const language = locale === 'en' ? locale : 'ru'
-  const copy = translations[language]
-  const site: Site = {
-    copy,
-    link: path => {
-      const target = parsePath(path)
-      const params = new URLSearchParams(target.search)
-      if (language === 'en') params.set('lang', language)
-      return createPath({ ...target, search: params.toString() ? `?${params}` : '' })
-    },
-    open: setPanel,
-  }
+  const { language, copy, link } = useSiteLocale()
+  const site: Site = { copy, link, open: setPanel }
 
-  useEffect(() => {
-    document.documentElement.lang = language
-  }, [language])
+  const location = useLocation()
 
   useEffect(() => {
     if (!location.hash) return
