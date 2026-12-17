@@ -1,5 +1,4 @@
-import { useEffect, useState } from 'react'
-import { useLocation } from 'react-router'
+import { useState } from 'react'
 import { SiteDialog } from '@/widgets/site-shell'
 import { type Panel, type Site } from '@/shared/config'
 import { AppRoutes } from './routes'
@@ -10,14 +9,6 @@ export default function App() {
   const [panel, setPanel] = useState<Panel | null>(null)
   const { language, copy, link } = useSiteLocale()
   const site: Site = { copy, link, open: setPanel }
-
-  const location = useLocation()
-
-  useEffect(() => {
-    if (!location.hash) return
-    const target = document.getElementById(location.hash.slice(1))
-    target?.scrollIntoView()
-  }, [location.pathname, location.hash])
 
   return (
     <>
